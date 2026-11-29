@@ -7,6 +7,7 @@ import '@fontsource/rubik/latin-800.css';
 import './styles/base.css';
 import './styles/stage.css';
 import './styles/person.css';
+import './styles/library.css';
 import { audio } from './audio/playback';
 import App from './App';
 

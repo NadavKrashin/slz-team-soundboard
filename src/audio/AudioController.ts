@@ -17,9 +17,15 @@ export type Phase = 'idle' | 'loading' | 'playing' | 'missing' | 'error';
 export interface PlaybackState {
   activeId: number | null;
   phase: Phase;
+  /** The clip being loaded or played (its URL), so the library page can highlight it. */
+  clip: string | null;
+  /** Length of the playing clip in seconds (0 until it starts). */
+  duration: number;
   /** Increments on every tap, so re-tapping the same person is a new event. */
   nonce: number;
 }
+
+type StateUpdate = Pick<PlaybackState, 'activeId' | 'phase'> & Partial<Pick<PlaybackState, 'clip' | 'duration'>>;
 
 type LoadResult = AudioBuffer | 'missing' | 'error';
 
@@ -44,7 +50,7 @@ export class AudioController {
   private readonly bags = new Map<number, string[]>();
   private readonly lastPlayed = new Map<number, string>();
   private readonly listeners = new Set<() => void>();
-  private state: PlaybackState = { activeId: null, phase: 'idle', nonce: 0 };
+  private state: PlaybackState = { activeId: null, phase: 'idle', clip: null, duration: 0, nonce: 0 };
   private token = 0;
   private noticeTimer: ReturnType<typeof setTimeout> | undefined;
   private freq: Uint8Array<ArrayBuffer> | null = null;
@@ -72,8 +78,8 @@ export class AudioController {
 
   getState = () => this.state;
 
-  private set(next: Omit<PlaybackState, 'nonce'>, bump = false) {
-    this.state = { ...next, nonce: this.state.nonce + (bump ? 1 : 0) };
+  private set(next: StateUpdate, bump = false) {
+    this.state = { clip: null, duration: 0, ...next, nonce: this.state.nonce + (bump ? 1 : 0) };
     this.listeners.forEach((l) => l());
   }
 
@@ -178,16 +184,22 @@ export class AudioController {
 
   // ── playback ──────────────────────────────────────────────
 
-  play(id: number) {
+  /**
+   * Play one of this person's clips: the next one from their shuffled bag, or
+   * – from the library page – exactly the `chosen` clip.
+   */
+  play(id: number, chosen?: string) {
     this.unlock();
     const token = ++this.token;
     this.stopSource();
     clearTimeout(this.noticeTimer);
-    this.set({ activeId: id, phase: 'loading' }, true);
 
-    const url = this.take(id);
-    const next = this.peek(id);
-    if (next && next !== url) this.load(next); // get the following clip ready
+    const url = chosen ?? this.take(id);
+    this.set({ activeId: id, phase: 'loading', clip: url }, true);
+    if (!chosen) {
+      const next = this.peek(id);
+      if (next && next !== url) this.load(next); // get the following clip ready
+    }
 
     (url ? this.load(url) : Promise.resolve<LoadResult>('missing')).then((result) => {
       if (token !== this.token) return; // a newer tap won
@@ -198,11 +210,11 @@ export class AudioController {
         }, NOTICE_MS);
         return;
       }
-      this.start(result, id, token);
+      this.start(result, id, token, url!);
     });
   }
 
-  private start(buffer: AudioBuffer, id: number, token: number) {
+  private start(buffer: AudioBuffer, id: number, token: number, url: string) {
     const ctx = this.ctx!;
     const src = ctx.createBufferSource();
     src.buffer = buffer;
@@ -214,7 +226,7 @@ export class AudioController {
     };
     this.source = src;
     src.start();
-    this.set({ activeId: id, phase: 'playing' });
+    this.set({ activeId: id, phase: 'playing', clip: url, duration: buffer.duration });
   }
 
   private stopSource() {

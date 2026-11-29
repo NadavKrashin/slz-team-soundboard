@@ -1,0 +1,192 @@
+/* "כל הקולות" page: one card per person, every clip one tap away. */
+
+.nav-btn {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(13, 23, 51, 0.6);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-btn path {
+  fill: none;
+}
+
+.nav-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.stage-area[hidden] {
+  display: none;
+}
+
+.library {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  margin-inline: -4px;
+  padding: 4px 4px 12px;
+}
+
+.library__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 10px;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.card {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(13, 23, 51, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: box-shadow 0.25s;
+}
+
+.card.is-playing {
+  box-shadow:
+    inset 0 0 0 2px var(--c),
+    0 0 18px color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card__face {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #1d2b55;
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0 0 3px var(--c),
+    0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.card__face--mystery {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(60% 60% at 40% 35%, #fff, var(--c));
+  color: var(--navy);
+  font: 800 28px/1 var(--font-display);
+}
+
+.card__title {
+  min-width: 0;
+}
+
+.card__title h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.card__title span {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.card__clips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  position: relative;
+  overflow: hidden;
+  min-width: 56px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 70%, transparent);
+  color: #fff;
+  font: 500 15px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pill:active {
+  transform: scale(0.95);
+}
+
+.pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.pill.is-loading,
+.pill.is-playing {
+  box-shadow: inset 0 0 0 2px var(--c);
+}
+
+.pill.is-loading {
+  animation: pill-wait 0.6s ease-in-out infinite alternate;
+}
+
+/* Fills left-to-right (in reading order) over the clip's real length. */
+.pill__fill {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--c) 55%, transparent);
+  transform-origin: right;
+  animation: pill-fill linear both;
+}
+
+.pill__label {
+  position: relative;
+}
+
+@keyframes pill-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pill-wait {
+  to {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill.is-loading {
+    animation: none;
+  }
+}

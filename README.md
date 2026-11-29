@@ -56,6 +56,9 @@ The folder numbers follow the board: left → right, top → bottom (1–3 on th
 10–12 on the bottom row). The name after the number is only there to help you; the
 app goes by the number.
 
+The list button in the title bar opens **כל הקולות**: one card per person with every clip
+as its own button, for when you want a specific sound instead of a random one.
+
 ## 3. Names and colors
 
 Everything else about the people lives in **`src/config/people.ts`**:
@@ -148,6 +151,7 @@ is no client-side routing, so GitHub Pages needs no special 404 fallback.
 | `src/components/effects.ts`         | Press animation, vibration, reduced-motion handling.                           |
 | `src/components/PersonEffects.tsx`  | Sound waves and the equalizer.                                                 |
 | `src/components/Stage.tsx`          | The artwork plus all twelve people; the intro animation.                       |
+| `src/components/Library.tsx`        | The "כל הקולות" page: every clip of every person, playable one by one.          |
 | `src/styles/person.css`             | All press / glow / wave styling.                                               |
 
 **Press animation on a flat image.** Each person's piece of the artwork is copied
