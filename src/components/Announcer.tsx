@@ -1,7 +1,8 @@
 import { resolvedPeople } from '../config/layout';
 import { usePlayback } from '../audio/playback';
+import { mystery } from '../config/people';
 
-const names = new Map(resolvedPeople.map((p) => [p.id, p.name]));
+const names = new Map([...resolvedPeople.map((p) => [p.id, p.name] as const), [mystery.id, mystery.name]]);
 
 /** Screen-reader-only announcements (nothing visible on screen). */
 export function Announcer() {

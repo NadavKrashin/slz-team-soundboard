@@ -45,6 +45,8 @@ sounds/
 - To add, remove or replace a clip, add or delete files in the folder. No code
   changes are needed. The next deploy picks them up.
 - A single file named after the person, like `sounds/person-03.mp3`, also counts.
+- `sounds/person-13-קול-מסתורי/` feeds the round **?** button in the title bar: voices that
+  aren't one of the twelve. Each tap plays a random clip from that folder.
 - A person with no recordings shows a friendly **"הקול בדרך… 🎙️"** (coming soon)
   bubble when tapped.
 

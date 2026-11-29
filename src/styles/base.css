@@ -59,9 +59,57 @@ body {
 /* ── header ─────────────────────────────────────────────── */
 
 .header {
+  position: relative;
   flex: none;
   padding: 4px 0 6px;
   text-align: center;
+}
+
+/* "?" mystery-voice button: a mini arcade puck in the title bar's left corner. */
+.mystery {
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(60% 60% at 40% 35%, #fff, var(--c));
+  box-shadow:
+    0 4px 0 #1b2550,
+    0 0 0 2px rgba(255, 255, 255, 0.85);
+  color: var(--navy);
+  font: 800 24px/1 var(--font-display);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.9, 0.45, 1),
+    box-shadow 0.3s;
+}
+
+.mystery.is-active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #1b2550,
+    0 0 0 2px #fff,
+    0 0 16px 6px var(--c);
+  transition:
+    transform 90ms ease-out,
+    box-shadow 0.2s;
+  animation: mystery-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.mystery:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@keyframes mystery-pulse {
+  to {
+    scale: 1.06;
+  }
 }
 
 .header__title {
@@ -87,4 +135,10 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mystery.is-active {
+    animation: none;
+  }
 }

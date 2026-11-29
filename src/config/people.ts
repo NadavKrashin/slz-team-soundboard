@@ -158,3 +158,9 @@ export const people: PersonConfig[] = [
     waves: { lx: 12.3, ly: 35.5, rx: 86.3, ry: 35.5, size: 20 },
   },
 ];
+
+/**
+ * The "?" button in the title bar: plays a random clip from
+ * `sounds/person-13-קול-מסתורי/` – voices that aren't one of the twelve.
+ */
+export const mystery = { id: 13, name: 'קול מסתורי', color: '#B9C3FF' };
