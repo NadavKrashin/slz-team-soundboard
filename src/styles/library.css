@@ -91,12 +91,16 @@
     0 3px 8px rgba(0, 0, 0, 0.4);
 }
 
-.card__face--mystery {
+.card__face--wave .wave-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.card__face--wave {
   display: grid;
   place-items: center;
   background: radial-gradient(60% 60% at 40% 35%, #fff, var(--c));
   color: var(--navy);
-  font: 800 28px/1 var(--font-display);
 }
 
 .card__title {

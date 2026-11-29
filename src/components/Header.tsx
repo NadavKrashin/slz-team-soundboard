@@ -1,13 +1,13 @@
-import { MysteryButton } from './MysteryButton';
+import { WaveButton } from './WaveButton';
 
 export type View = 'board' | 'library';
 
-/** Title bar: mystery-voice button on the left, page switch on the right. */
+/** Title bar: wave-voice button on the left, page switch on the right. */
 export function Header({ view }: { view: View }) {
   return (
     <header className="header">
       <h1 className="header__title">החד״ס רועש מדי</h1>
-      <MysteryButton />
+      <WaveButton />
       {view === 'board' ? (
         <a className="nav-btn" href="#library" aria-label="כל הקולות" title="כל הקולות">
           <svg viewBox="0 0 24 24" aria-hidden="true">

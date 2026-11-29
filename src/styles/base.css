@@ -65,8 +65,8 @@ body {
   text-align: center;
 }
 
-/* "?" mystery-voice button: a mini arcade puck in the title bar's left corner. */
-.mystery {
+/* Wave-voice button: a mini arcade puck in the title bar's left corner. */
+.wave-btn {
   position: absolute;
   left: 2px;
   top: 50%;
@@ -80,7 +80,9 @@ body {
     0 4px 0 #1b2550,
     0 0 0 2px rgba(255, 255, 255, 0.85);
   color: var(--navy);
-  font: 800 24px/1 var(--font-display);
+  display: grid;
+  place-items: center;
+  padding: 0;
   cursor: pointer;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
@@ -89,7 +91,7 @@ body {
     box-shadow 0.3s;
 }
 
-.mystery.is-active {
+.wave-btn.is-active {
   transform: translateY(3px);
   box-shadow:
     0 1px 0 #1b2550,
@@ -98,15 +100,24 @@ body {
   transition:
     transform 90ms ease-out,
     box-shadow 0.2s;
-  animation: mystery-pulse 0.9s ease-in-out infinite alternate;
+  animation: wave-pulse 0.9s ease-in-out infinite alternate;
 }
 
-.mystery:focus-visible {
+.wave-btn:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
 
-@keyframes mystery-pulse {
+.wave-icon {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+@keyframes wave-pulse {
   to {
     scale: 1.06;
   }
@@ -138,7 +149,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mystery.is-active {
+  .wave-btn.is-active {
     animation: none;
   }
 }
