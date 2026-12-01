@@ -7,6 +7,9 @@ import { Stage } from './components/Stage';
 // A plain #hash keeps the phone's back button working and needs no server setup.
 const currentView = (): View => (location.hash === '#library' ? 'library' : 'board');
 
+// Always open on the board, even when the phone reopens the last address (…#library).
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+
 export default function App() {
   const [view, setView] = useState(currentView);
 
